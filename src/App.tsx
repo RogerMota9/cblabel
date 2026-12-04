@@ -2,7 +2,6 @@ import { ShoppingBag } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { CompanyFooter } from './components/CompanyFooter';
-import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProductCard } from './components/ProductCard';
 import { ProductConfigModal } from './components/ProductConfigModal';
@@ -177,16 +176,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-[#110D16] text-[#181320] dark:text-[#F6F4FA]">
-      <Header
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
-        cartItemCount={cart.length}
-        totalUnits={totalUnits}
-        onOpenCart={() => setIsCartOpen(true)}
-      />
-
       <main className="flex-1">
-        <Hero />
+        <Hero
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+          cartItemCount={cart.length}
+          totalUnits={totalUnits}
+          onOpenCart={() => setIsCartOpen(true)}
+        />
 
         {/* Direct Catalog Grid */}
         <section id="catalogo" className="py-8 sm:py-12">
@@ -236,9 +233,9 @@ export default function App() {
 
       <CompanyFooter />
 
-      {/* Mobile Floating Cart Button (only when items exist, compact 48px height) */}
+      {/* Floating Cart Button when items exist (mobile and desktop) */}
       {cart.length > 0 && !isCartOpen && !selectedProduct && (
-        <div className="fixed bottom-4 right-4 z-30 md:hidden">
+        <div className="fixed bottom-4 right-4 z-30">
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
@@ -258,7 +255,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:max-w-sm z-40 rounded-xl bg-[#181320] dark:bg-[#F6F4FA] text-white dark:text-[#181320] px-4 py-3 shadow-xl flex items-center justify-between gap-3"
+          className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-40 rounded-xl bg-[#181320] dark:bg-[#F6F4FA] text-white dark:text-[#181320] px-4 py-3 shadow-xl flex items-center justify-between gap-3"
         >
           <span className="text-xs sm:text-sm font-medium">{toastMessage}</span>
           <button
