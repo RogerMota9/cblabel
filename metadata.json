@@ -1,0 +1,6 @@
+{
+  "name": "CBLABEL — Catálogo Digital",
+  "description": "Catálogo digital de copos personalizados com impressão digital 360° In Mold Label (IML) e tirantes personalizados da CBLABEL. Monte seu orçamento e envie pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
